@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Frontend Practice — Mini Dashboard</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<header class="nav">
+    <div class="nav-inner">
+        <div class="brand">MySite</div>
+        <nav class="links">
+            <a href="#home">Home</a>
+            <a href="#cards">Cards</a>
+            <a href="#todo">Todo</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button id="menuBtn" class="menu-btn" aria-label="Toggle Menu">☰</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-inner">
+        <h1 id="heroTitle">Build. Learn. Ship.</h1>
+        <p class="lead">A tiny frontend dashboard tying HTML, CSS, and JS together.</p>
+        <button id="cta" class="btn">Change Greeting</button>
+    </div>
+</section>
+
+<!-- CARD GRID -->
+<section id="cards" class="section">
+    <h2>Feature Cards</h2>
+    <div class="grid">
+        <article class="card">
+            <img class="card-img" src="https://via.placeholder.com/400x200?text=Gallery+1" alt="gallery 1">
+            <h3>Image Gallery</h3>
+            <p>Click any image to view it in a modal.</p>
+        </article>
+        <article class="card">
+            <img class="card-img" src="https://via.placeholder.com/400x200?text=Gallery+2" alt="gallery 2">
+            <h3>Fetch Users</h3>
+            <p>Load users from a public API (demo).</p>
+            <button id="loadUsers" class="btn small">Load Users</button>
+            <ul id="usersList" class="users-list"></ul>
+        </article>
+        <article class="card">
+            <img class="card-img" src="https://via.placeholder.com/400x200?text=Todo" alt="todo">
+            <h3>Todo App</h3>
+            <p>Add, complete and persist tasks in localStorage.</p>
+            <a href="#todo" class="btn small">Open Todo</a>
+        </article>
+    </div>
+</section>
+
+<!-- TODO -->
+<section id="todo" class="section">
+    <h2>Todo App</h2>
+    <form id="todoForm" class="todo-form">
+        <input id="todoInput" placeholder="Add a todo" maxlength="80">
+        <button class="btn">Add</button>
+    </form>
+    <p id="todoError" class="error-msg"></p>
+    <ul id="todoList" class="todo-list"></ul>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="section contact">
+    <h2>Contact (Form Validation)</h2>
+    <form id="contactForm" novalidate>
+        <label>
+            Name
+            <input id="name" required minlength="2">
+        </label>
+        <label>
+            Email
+            <input id="email" type="email" required>
+        </label>
+        <label>
+            Message
+            <textarea id="message" rows="4" required minlength="10"></textarea>
+        </label>
+        <button class="btn">Send</button>
+        <p id="formMsg" class="form-msg" aria-live="polite"></p>
+    </form>
+</section>
+
+<!-- IMAGE MODAL -->
+<div id="imgModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+        <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+        <img id="modalImg" alt="large view">
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <small>© 2025 Frontend Practice</small>
+</footer>
+
+<!-- External JS -->
+<script src="script.js" defer></script>
+</body>
+</html>
